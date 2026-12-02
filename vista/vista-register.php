@@ -8,13 +8,13 @@
   <link rel="stylesheet" href="../css/output.css">
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Oswald:wght@600;700&display=swap"
     rel="stylesheet">
-  <title>Register</title>
+  <title>Registre</title>
 </head>
 
 <body>
 
   <header>
-    <a href="../index.html">
+    <a href="../index.php">
       <img src="../img/logo.webp" alt="Informació Futbol Actual - Inici" class="logo">
     </a>
   </header>
@@ -27,32 +27,37 @@
     </aside>
 
     <section class="contenidor-dreta">
-      <form action="#" method="POST">
 
-        <label for="usuari">Nom d'usuari</label>
-        <input type="text" id="usuari" name="usuari" autocomplete="username" required>
+      <?php if (!empty($errors)): ?>
+        <div class="errors" style="color: #ff4d4d; background-color: rgba(255, 77, 77, 0.12); border: 1px solid #ff4d4d; padding: 10px 14px; border-radius: 6px; margin-bottom: 15px; font-size: 0.9rem;">
+          <ul style="margin: 0; padding-left: 18px;">
+            <?php foreach ($errors as $error): ?>
+              <li><?= htmlspecialchars($error) ?></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php endif; ?>
 
-        <label for="email">E-mail</label>
-        <input type="email" id="email" name="email" autocomplete="email" required>
+      <form action="../controlador/register.php" method="POST">
+        <label for="reg-usuari">Nom d'usuari</label>
+        <input type="text" id="reg-usuari" name="usuari" autocomplete="username"
+               value="<?= htmlspecialchars($_POST['usuari'] ?? '') ?>" required>
 
-        <label for="contrasenya">Contrasenya</label>
-        <input type="password" id="contrasenya" name="psw" autocomplete="new-password" minlength="8" maxlength="16"
-          pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).+"
-          title="Ha de ser entre 8 i 16 caràcters, una majúscula, una minúscula i un número"
-          aria-describedby="ajuda-contrasenya" required>
-        <small id="ajuda-contrasenya" class="text-ajuda">8 - 16 caràcters, una majúscula, una minúscula i un
-          número</small>
+        <label for="reg-email">E-mail</label>
+        <input type="email" id="reg-email" name="email" autocomplete="email"
+               value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
 
-        <label for="c-contrasenya">Confirmar Contrasenya</label>
-        <input type="password" id="c-contrasenya" name="c-psw" autocomplete="new-password"
-          aria-describedby="ajuda-contrasenya" required>
+        <label for="reg-psw">Contrasenya</label>
+        <input type="password" id="reg-psw" name="psw" autocomplete="new-password" required>
 
-        <button type="submit" id="boto-reg" class="btn-iniciar">Registra't</button>
+        <label for="reg-cpsw">Confirmar contrasenya</label>
+        <input type="password" id="reg-cpsw" name="c-psw" autocomplete="new-password" required>
+
+        <button type="submit" class="btn-iniciar">Registrar-se</button>
 
         <nav class="links" aria-label="Navegació del formulari">
-          <a href="login.html">Inicia sessió</a>
-          <a href="">Has oblidat la contrasenya?</a>
-          <a href="../index.html">Tornar a l'inici</a>
+          <a href="../controlador/login.php">Inicia sessió</a>
+          <a href="../index.php">Tornar a l'inici</a>
         </nav>
 
       </form>
@@ -70,8 +75,6 @@
 
     </section>
   </main>
-
-  <script src="../javaScript/comprovarReg.js"></script>
 
 </body>
 

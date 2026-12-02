@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="ca">
 
@@ -16,26 +17,26 @@
     <a href="#contingut-principal" class="saltar-contingut">Saltar al contingut principal</a>
     <!-- CAPÇALERA -->
     <header class="capcalera">
-        <a href="index.html">
+        <a href="index.php">
             <img src="img/logo.webp" alt="Informació Futbol Actual - Inici" class="logo">
         </a>
         <nav class="navegacio" aria-label="Navegació principal">
             <ul>
                 <li><a href="#" class="pagina-actual">Inici</a></li>
                 <li class="separador" aria-hidden="true">|</li>
-                <li><a href="html/millorsPartits.html">Millors Partits 25-26</a></li>
+                <li><a href="vista/millorsPartits.php">Millors Partits 25-26</a></li>
                 <li class="separador" aria-hidden="true">|</li>
                 <li class="menu-equips">
                     <button type="button" class="desplegable" aria-expanded="false">EQUIPS ▾</button>
                     <ul class="submenu">
-                        <li><a href="html/equips/barça.html">Barça</a></li>
-                        <li><a href="html/equips/madrid.html">Madrid</a></li>
-                        <li><a href="html/equips/atletico.html">Atletico</a></li>
-                        <li><a href="html/equips/manCity.html">Man City</a></li>
-                        <li><a href="html/equips/arsenal.html">Arsenal</a></li>
-                        <li><a href="html/equips/liverpool.html">Liverpool</a></li>
-                        <li><a href="html/equips/bayern.html">Bayern</a></li>
-                        <li><a href="html/equips/psg.html">PSG</a></li>
+                        <li><a href="vista/equips/barça.php">Barça</a></li>
+                        <li><a href="vista/equips/madrid.php">Madrid</a></li>
+                        <li><a href="vista/equips/atletico.php">Atletico</a></li>
+                        <li><a href="vista/equips/manCity.php">Man City</a></li>
+                        <li><a href="vista/equips/arsenal.php">Arsenal</a></li>
+                        <li><a href="vista/equips/liverpool.php">Liverpool</a></li>
+                        <li><a href="vista/equips/bayern.php">Bayern</a></li>
+                        <li><a href="vista/equips/psg.php">PSG</a></li>
                     </ul>
                 </li>
             </ul>
@@ -48,14 +49,21 @@
 
         <!-- BOTONS DE LOGIN I REGISTRE -->
         <nav class="usuari" aria-label="Accés d'usuari">
-            <a href="html/register.html" class="boto">REGISTRAT</a>
-            <a href="html/login.html" class="boto">INICIAR SESSIÓ</a>
+            <?php if (isset($_SESSION['usuari_id'])): ?>
+                <a href="controlador/tancar-sessio.php" class="boto">TANCAR SESSIÓ</a>
+            <?php else: ?>
+                <a href="controlador/register.php" class="boto">REGISTRAT</a>
+                <a href="controlador/login.php" class="boto">INICIAR SESSIÓ</a>
+            <?php endif; ?>
         </nav>
 
     </header>
 
     <main id="contingut-principal" class="contenidor"></main>
 
+    <?php if (isset($_SESSION['usuari_id'])): ?>
+        <h1>HOLA <span style="text-decoration: underline;"><?php echo htmlspecialchars($_SESSION['usuari_nom']); ?></span> ⚽</h1>
+    <?php endif; ?> 
     <h1>INFORMACIÓ FUTBOL ACTUAL</h1>
 
     <main class="contenidor">
@@ -148,12 +156,28 @@
 
         <!-- BLOC 2: NOTÍCIES -->
         <section class="targeta">
-            <h2>NOTÍCIES DE LA JORNADA</h2>
+            <h2>NOTÍCIES FUTBOL ACTUAL</h2>
             <article class="noticia-cos">
-                <img class="img-noticia" src="" alt="Foto Notícia" tabindex="0">
+                <img class="img-noticia" 
+                     src="img/lamine-yamal-premi.webp" 
+                     alt="Lamine Yamal amb el premi a millor jugador de LaLiga 2025-2026" tabindex="0">
                 <hgroup class="noticia-text">
-                    <h3>TITULAR NOTÍCIA</h3>
-                    <p>Cos notícia</p>
+                    <h3>LAMINE YAMAL MILLOR JUGADOR DE LA LLIGA 2025-2026</h3>
+                    <p>
+                        <strong>Lamine Yamal</strong> ha sigut escollit com el millor jugador de LaLiga de la 
+                        temporada 2025-2026 després de fer un any espectacular i ser clau en el 
+                        joc del Barça. El jove davanter ha brillat amb els seus gols, assistències 
+                        i jugades decisives en els partits més importants del campionat.
+                    </p>
+                    <p>
+                        A més de Yamal, altres noms propis del futbol català també han sortit 
+                        premiats aquesta temporada. El central blaugrana <strong>Pau Cubarsí</strong> s'ha endut 
+                        el premi al jugador preferit de l'afició gràcies a la seva seguretat i maduresa 
+                        en defensa, mentre que <strong>Hansi Flick</strong> ha estat nomenat millor entrenador de 
+                        la lliga després de tornar l'equip al més alt. Per la seva banda, el 
+                        porter <strong>Joan Garcia</strong> ha guanyat el Trofeu Zamora com el millor porter 
+                        de tota la competició, confirmant la seva gran temporada sota pals.
+                    </p>
                 </hgroup>
             </article>
         </section>
@@ -289,19 +313,19 @@
         <section class="targeta">
             <h2>MILLORS EQUIPS ACTUALMENT 26-27</h2>
             <ul class="escuts">
-                <li><a href="html/equips/barça.html"><img src="img/Escuts/España/escut-barça.webp"
+                <li><a href="vista/equips/barça.php"><img src="img/Escuts/España/escut-barça.webp"
                             alt="Veure detalls Barça"></a></li>
-                <li><a href="html/equips/madrid.html"><img src="img/Escuts/España/escut-madrid.webp" alt="Veure detalls Madrid"></a></li>
-                <li><a href="html/equips/atletico.html"><img src="img/Escuts/España/escut-atletico.webp"
+                <li><a href="vista/equips/madrid.php"><img src="img/Escuts/España/escut-madrid.webp" alt="Veure detalls Madrid"></a></li>
+                <li><a href="vista/equips/atletico.php"><img src="img/Escuts/España/escut-atletico.webp"
                             alt="Veure detalls Atletico de Madrid"></a></li>
-                <li><a href="html/equips/manCity.html"><img src="img/Escuts/Inglaterra/escut-manCity.webp"
+                <li><a href="vista/equips/manCity.php"><img src="img/Escuts/Inglaterra/escut-manCity.webp"
                             alt="Veure detalls Manchester City"></a></li>
-                <li><a href="html/equips/arsenal.html"><img src="img/Escuts/Inglaterra/escut-arsenal.webp" alt="Veure detalls Arsenal"></a></li>
-                <li><a href="html/equips/liverpool.html"><img src="img/Escuts/Inglaterra/escut-liverpool.webp" alt="Veure detalls Liverpool"></a>
+                <li><a href="vista/equips/arsenal.php"><img src="img/Escuts/Inglaterra/escut-arsenal.webp" alt="Veure detalls Arsenal"></a></li>
+                <li><a href="vista/equips/liverpool.php"><img src="img/Escuts/Inglaterra/escut-liverpool.webp" alt="Veure detalls Liverpool"></a>
                 </li>
-                <li><a href="html/equips/bayern.html"><img src="img/Escuts/Resta/escut-bayern.webp" alt="Veure detalls Bayern Munic"></a>
+                <li><a href="vista/equips/bayern.php"><img src="img/Escuts/Resta/escut-bayern.webp" alt="Veure detalls Bayern Munic"></a>
                 </li>
-                <li><a href="html/equips/psg.html"><img src="img/Escuts/Resta/escut-psg.webp" alt="Veure detalls PSG"></a></li>
+                <li><a href="vista/equips/psg.php"><img src="img/Escuts/Resta/escut-psg.webp" alt="Veure detalls PSG"></a></li>
             </ul>
         </section>
 
@@ -310,11 +334,15 @@
     <!-- FOOTER -->
     <footer class="peu-pagina">
         <nav class="peu-navegacio" aria-label="Navegació del peu de pàgina">
-            <a href="index.html">Inici</a>
+            <a href="index.php">Inici</a>
             <span aria-hidden="true">|</span>
-            <a href="html/login.html">Iniciar sessió</a>
-            <span aria-hidden="true">|</span>
-            <a href="html/register.html">Registra't</a>
+            <?php if (isset($_SESSION['usuari_id'])): ?>
+                <a href="controlador/tancar-sessio.php">Tancar sessió</a>
+            <?php else: ?>
+                <a href="controlador/login.php">Iniciar sessió</a>
+                <span aria-hidden="true">|</span>
+                <a href="controlador/register.php">Registra't</a>
+            <?php endif; ?>
         </nav>
         <p>&copy; 2026 Informació Futbol Actual - Oriol Fret</p>
     </footer>

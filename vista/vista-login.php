@@ -14,7 +14,7 @@
 <body>
 
   <header>
-    <a href="../index.html">
+    <a href="../index.php">
       <img src="../img/logo.webp" alt="Informació Futbol Actual - Inici" class="logo">
     </a>
   </header>
@@ -27,9 +27,21 @@
     </aside>
 
     <section class="contenidor-dreta">
-      <form action="#" method="POST">
+
+      <?php if (!empty($errors)): ?>
+        <div class="errors" style="color: #ff4d4d; background-color: rgba(255, 77, 77, 0.12); border: 1px solid #ff4d4d; padding: 10px 14px; border-radius: 6px; margin-bottom: 15px; font-size: 0.9rem;">
+          <ul style="margin: 0; padding-left: 18px;">
+            <?php foreach ($errors as $error): ?>
+              <li><?= htmlspecialchars($error) ?></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php endif; ?>
+
+      <form action="../controlador/login.php" method="POST">
         <label for="login-email">E-mail</label>
-        <input type="email" id="login-email" name="email" autocomplete="email" required>
+        <input type="email" id="login-email" name="email" autocomplete="email"
+               value="<?= htmlspecialchars($_POST['email'] ?? '') ?>" required>
 
         <label for="login-password">Contrasenya</label>
         <input type="password" id="login-password" name="password" autocomplete="current-password" required>
@@ -37,9 +49,9 @@
         <button type="submit" class="btn-iniciar">Iniciar Sessió</button>
 
         <nav class="links" aria-label="Navegació del formulari">
-          <a href="../html/register.html">Crear compte</a>
-          <a href="">Has oblidat la contrasenya?</a>
-          <a href="../index.html">Tornar a l'inici</a>
+          <a href="../controlador/register.php">Crear compte</a>
+          <a href="#">Has oblidat la contrasenya?</a>
+          <a href="../index.php">Tornar a l'inici</a>
         </nav>
 
       </form>
