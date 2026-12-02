@@ -13,7 +13,7 @@
 </head>
 
 <body>
-
+    <a href="#contingut-principal" class="saltar-contingut">Saltar al contingut principal</a>
     <!-- CAPÇALERA -->
     <header class="capcalera">
         <a href="index.html">
@@ -21,15 +21,23 @@
         </a>
         <nav class="navegacio" aria-label="Navegació principal">
             <ul>
-                <li><a href="#">Inici</a></li>
+                <li><a href="#" class="pagina-actual">Inici</a></li>
                 <li class="separador" aria-hidden="true">|</li>
-                <li><a href="#">Partits</a></li>
+                <li><a href="html/millorsPartits.html">Millors Partits 25-26</a></li>
                 <li class="separador" aria-hidden="true">|</li>
-                <li><a href="#">Classificació</a></li>
-                <li class="separador" aria-hidden="true">|</li>
-                <li><a href="#">Equips</a></li>
-                <li class="separador" aria-hidden="true">|</li>
-                <li><a href="#">Estadístiques</a></li>
+                <li class="menu-equips">
+                    <button type="button" class="desplegable" aria-expanded="false">EQUIPS ▾</button>
+                    <ul class="submenu">
+                        <li><a href="html/equips/barça.html">Barça</a></li>
+                        <li><a href="html/equips/madrid.html">Madrid</a></li>
+                        <li><a href="html/equips/atletico.html">Atletico</a></li>
+                        <li><a href="html/equips/manCity.html">Man City</a></li>
+                        <li><a href="html/equips/arsenal.html">Arsenal</a></li>
+                        <li><a href="html/equips/liverpool.html">Liverpool</a></li>
+                        <li><a href="html/equips/bayern.html">Bayern</a></li>
+                        <li><a href="html/equips/psg.html">PSG</a></li>
+                    </ul>
+                </li>
             </ul>
         </nav>
 
@@ -43,7 +51,10 @@
             <a href="html/register.html" class="boto">REGISTRAT</a>
             <a href="html/login.html" class="boto">INICIAR SESSIÓ</a>
         </nav>
+
     </header>
+
+    <main id="contingut-principal" class="contenidor"></main>
 
     <h1>INFORMACIÓ FUTBOL ACTUAL</h1>
 
@@ -55,33 +66,38 @@
             <section class="targeta">
                 <h2>MÀXIMS GOLEJADORS 25-26</h2>
                 <figure class="targeta-cos">
-                    <img class="img-jugador" src="" alt="Foto Jugador" tabindex="0">
+                    <img class="img-jugador" src="img/Jugadors/HarryKane.webp" alt="Foto Max Golejador" tabindex="0">
 
                     <ol class="llista">
                         <li class="element top-1">
                             <span class="num">1</span>
-                            <span class="nom">NOM JUGADOR 1</span>
-                            <span class="dada">00 GOLS</span>
+                            <img src="img/Escuts/Resta/escut-bayern.webp" alt="escut golejador 1">
+                            <span class="nom">HARRY KANE</span>
+                            <span class="dada">73 GOLS</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-2">
                             <span class="num">2</span>
-                            <span class="nom">NOM JUGADOR 2</span>
-                            <span class="dada">00 GOLS</span>
+                            <img src="img/Escuts/España/escut-madrid.webp" alt="escut golejador 2">
+                            <span class="nom">KYLIAN MBAPPÉ</span>
+                            <span class="dada">66 GOLS</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-3">
                             <span class="num">3</span>
-                            <span class="nom">NOM JUGADOR 3</span>
-                            <span class="dada">00 GOLS</span>
+                            <img src="img/Escuts/Inglaterra/escut-manCity.webp" alt="escut golejador 3">
+                            <span class="nom">ERLING HAALAND</span>
+                            <span class="dada">58 GOLS</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
-                            <span class="nom">NOM JUGADOR 4</span>
-                            <span class="dada">00 GOLS</span>
+                            <img src="img/Escuts/Resta/escut-alNassr.webp" alt="escut golejador 4">
+                            <span class="nom">CRISTIANO RONALDO</span>
+                            <span class="dada">53 GOLS</span>
                         </li>
                         <li class="element">
                             <span class="num">5</span>
-                            <span class="nom">NOM JUGADOR 5</span>
-                            <span class="dada">00 GOLS</span>
+                            <img src="img/Escuts/España/escut-barça.webp" alt="escut golejador 5">
+                            <span class="nom">ROBERT LEWANDOWSKI</span>
+                            <span class="dada">46 GOLS</span>
                         </li>
                     </ol>
                 </figure>
@@ -91,33 +107,38 @@
             <section class="targeta">
                 <h2>MÀXIMS ASSISTIDORS 25-26</h2>
                 <figure class="targeta-cos">
-                    <img class="img-jugador" src="" alt="Foto Jugador" tabindex="0">
+                    <img class="img-jugador" src="img/Jugadors/olise.webp" alt="Foto Max Assistidor" tabindex="0">
 
                     <ol class="llista">
                         <li class="element top-1">
                             <span class="num">1</span>
-                            <span class="nom">NOM JUGADOR 1</span>
-                            <span class="dada">00 ASSIST</span>
+                            <img src="img/Escuts/Resta/escut-bayern.webp" alt="Escut assistidor 1">
+                            <span class="nom">MICHAEL OLISE</span>
+                            <span class="dada">33 ASSIST</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-2">
                             <span class="num">2</span>
-                            <span class="nom">NOM JUGADOR 2</span>
-                            <span class="dada">00 ASSIST</span>
+                            <img src="img/Escuts/Inglaterra/escut-manUnited.webp" alt="Escut assistidor 2">
+                            <span class="nom">BRUNO FERNANDES</span>
+                            <span class="dada">23 ASSIST</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-3">
                             <span class="num">3</span>
-                            <span class="nom">NOM JUGADOR 3</span>
-                            <span class="dada">00 ASSIST</span>
+                            <img src="img/Escuts/Resta/escut-dortmund.webp" alt="Escut assistidor 3">
+                            <span class="nom">JULIAN RYERSON</span>
+                            <span class="dada">22 ASSIST</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
-                            <span class="nom">NOM JUGADOR 4</span>
-                            <span class="dada">00 ASSIST</span>
+                            <img src="img/Escuts/Italia/escut-interMilan.webp" alt="Escut assistidor 4">
+                            <span class="nom">FEDERICO DIMARCO</span>
+                            <span class="dada">21 ASSIST</span>
                         </li>
                         <li class="element">
                             <span class="num">5</span>
-                            <span class="nom">NOM JUGADOR 5</span>
-                            <span class="dada">00 ASSIST</span>
+                            <img src="img/Escuts/España/escut-barça.webp" alt="Escut assistidor 5">
+                            <span class="nom">LAMINE YAMAL</span>
+                            <span class="dada">20 ASSIST</span>
                         </li>
                     </ol>
                 </figure>
@@ -142,40 +163,40 @@
         <section class="clasificacio" aria-label="Classificació de les lligues principals">
             <section class="targeta">
                 <h2 class="banderas-titol">LALIGA 26-27
-                    <img class="banderas" src="./img/españa.webp" alt="bandera-españa" tabindex="0">
+                    <img class="banderas" src="img/Banderas/españa.webp" alt="bandera-españa" tabindex="0">
                 </h2>
 
                 <section class="targeta-cos" aria-label="Classificació LaLiga">
                     <ol class="llista">
                         <li class="element top-1">
                             <span class="num">1</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/España/escut-barça.webp" alt="escut equip top1 ES" tabindex="0">
+                            <span class="nom">FC BARCELONA</span>
+                            <span class="dada">39</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-2">
                             <span class="num">2</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 2</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/España/escut-atletico.webp" alt="escut equip top2 ES" tabindex="0">
+                            <span class="nom">ATLETICO DE MADRID</span>
+                            <span class="dada">34</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-3">
                             <span class="num">3</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 3</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/España/escut-madrid.webp" alt="escut equip top3 ES" tabindex="0">
+                            <span class="nom">REAL MADRID</span>
+                            <span class="dada">33</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 4</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/España/escut-betis.webp" alt="escut equip top4 ES" tabindex="0">
+                            <span class="nom">REAL BETIS</span>
+                            <span class="dada">27</span>
                         </li>
                         <li class="element">
                             <span class="num">5</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 5</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/España/escut-sevilla.webp" alt="escut equip top5 ES" tabindex="0">
+                            <span class="nom">SEVILLA FC</span>
+                            <span class="dada">22</span>
                         </li>
                     </ol>
                 </section>
@@ -184,39 +205,39 @@
             <!-- LLIGA ANGLESA -->
             <section class="targeta">
                 <h2 class="banderas-titol">PREMIER LEAGUE 26-27
-                    <img class="banderas" src="./img/inglaterra.webp" alt="bandera-inglaterra" tabindex="0">
+                    <img class="banderas" src="img/Banderas/inglaterra.webp" alt="bandera-inglaterra" tabindex="0">
                 </h2>
                 <section class="targeta-cos" aria-label="Classificació Premier League">
                     <ol class="llista">
                         <li class="element top-1">
                             <span class="num">1</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 1</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Inglaterra/escut-arsenal.webp" alt="escut equip top1 ING" tabindex="0">
+                            <span class="nom">ARSENAL FC</span>
+                            <span class="dada">29</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-2">
                             <span class="num">2</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 2</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Inglaterra/escut-manCity.webp" alt="escut equip top2 ING" tabindex="0">
+                            <span class="nom">MANCHESTER CITY</span>
+                            <span class="dada">23</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-3">
                             <span class="num">3</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 3</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Inglaterra/escut-brighton.webp" alt="escut equip top3 ING" tabindex="0">
+                            <span class="nom">BRIGHTON FC</span>
+                            <span class="dada">22</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 4</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Inglaterra/escut-liverpool.webp" alt="escut equip top4 ING" tabindex="0">
+                            <span class="nom">LIVERPOOL FC</span>
+                            <span class="dada">22</span>
                         </li>
                         <li class="element">
                             <span class="num">5</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 5</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Inglaterra/escut-bournemouth.webp" alt="escut equip top5 ING" tabindex="0">
+                            <span class="nom">BOURNEMOUTH</span>
+                            <span class="dada">21</span>
                         </li>
                     </ol>
                 </section>
@@ -225,39 +246,39 @@
             <!-- LLIGA ITALIANA -->
             <section class="targeta">
                 <h2 class="banderas-titol">SERIE A 26-27
-                    <img class="banderas" src="./img/italia.webp" alt="bandera-italia" tabindex="0">
+                    <img class="banderas" src="img/Banderas/italia.webp" alt="bandera-italia" tabindex="0">
                 </h2>
                 <section class="targeta-cos" aria-label="Classificació Serie A">
                     <ol class="llista">
                         <li class="element top-1">
                             <span class="num">1</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 1</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Italia/escut-lazio.webp" alt="escut equip top1 ITA" tabindex="0">
+                            <span class="nom">LAZIO</span>
+                            <span class="dada">35</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-2">
                             <span class="num">2</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 2</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Italia/escut-roma.webp" alt="escut equip top2 ITA" tabindex="0">
+                            <span class="nom">AS ROMA</span>
+                            <span class="dada">33</span>
                         </li>
-                        <li class="element">
+                        <li class="element top-3">
                             <span class="num">3</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 3</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Italia/escut-interMilan.webp" alt="escut equip top3 ITA" tabindex="0">
+                            <span class="nom">INTER DE MILAN</span>
+                            <span class="dada">32</span>
                         </li>
                         <li class="element">
                             <span class="num">4</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 4</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Italia/escut-milan.webp" alt="escut equip top4 ITA" tabindex="0">
+                            <span class="nom">AC MILAN</span>
+                            <span class="dada">30</span>
                         </li>
                         <li class="element">
                             <span class="num">5</span>
-                            <img src="" alt="escut equip" tabindex="0">
-                            <span class="nom">NOM EQUIP 5</span>
-                            <span class="dada">PUNTS EQUIP</span>
+                            <img src="img/Escuts/Italia/escut-como.webp" alt="escut equip top5 ITA" tabindex="0">
+                            <span class="nom">CALCIO COMO</span>
+                            <span class="dada">29</span>
                         </li>
                     </ol>
                 </section>
@@ -266,16 +287,21 @@
 
         <!-- BLOC 4: ESCUTS -->
         <section class="targeta">
-            <h2>EQUIPS DE LA LLIGA</h2>
+            <h2>MILLORS EQUIPS ACTUALMENT 26-27</h2>
             <ul class="escuts">
-                <li><a href="#"><img src="" alt="Equip 1"></a></li>
-                <li><a href="#"><img src="" alt="Equip 2"></a></li>
-                <li><a href="#"><img src="" alt="Equip 3"></a></li>
-                <li><a href="#"><img src="" alt="Equip 4"></a></li>
-                <li><a href="#"><img src="" alt="Equip 5"></a></li>
-                <li><a href="#"><img src="" alt="Equip 6"></a></li>
-                <li><a href="#"><img src="" alt="Equip 7"></a></li>
-                <li><a href="#"><img src="" alt="Equip 8"></a></li>
+                <li><a href="html/equips/barça.html"><img src="img/Escuts/España/escut-barça.webp"
+                            alt="Veure detalls Barça"></a></li>
+                <li><a href="html/equips/madrid.html"><img src="img/Escuts/España/escut-madrid.webp" alt="Veure detalls Madrid"></a></li>
+                <li><a href="html/equips/atletico.html"><img src="img/Escuts/España/escut-atletico.webp"
+                            alt="Veure detalls Atletico de Madrid"></a></li>
+                <li><a href="html/equips/manCity.html"><img src="img/Escuts/Inglaterra/escut-manCity.webp"
+                            alt="Veure detalls Manchester City"></a></li>
+                <li><a href="html/equips/arsenal.html"><img src="img/Escuts/Inglaterra/escut-arsenal.webp" alt="Veure detalls Arsenal"></a></li>
+                <li><a href="html/equips/liverpool.html"><img src="img/Escuts/Inglaterra/escut-liverpool.webp" alt="Veure detalls Liverpool"></a>
+                </li>
+                <li><a href="html/equips/bayern.html"><img src="img/Escuts/Resta/escut-bayern.webp" alt="Veure detalls Bayern Munic"></a>
+                </li>
+                <li><a href="html/equips/psg.html"><img src="img/Escuts/Resta/escut-psg.webp" alt="Veure detalls PSG"></a></li>
             </ul>
         </section>
 

@@ -29,7 +29,7 @@ h1 {
 }
 
 .img-login {
-  @apply w-full h-56 md:h-[380px] rounded-xl object-cover border border-[#E3BF3B]/40 shadow-lg;
+  @apply w-full h-56 md:h-[420px] rounded-xl object-cover border border-[#E3BF3B]/40 shadow-lg;
 }
 
 .img-register {
@@ -66,4 +66,20 @@ h1 {
 
 .logo-dr {
   @apply w-32 h-auto mx-auto mt-3 opacity-95;
+}
+
+.register-app {
+  @apply flex justify-center items-center gap-7.5 flex-wrap;
+}
+
+.register-app a {
+  @apply w-13 h-13 rounded-full bg-[#132f42] border border-[#E3BF3B]/40 items-center justify-center p-2.5 transition-transform duration-200 hover:scale-110 hover:border-[#E3BF3B];
+}
+
+.register-app img {
+  @apply w-full h-full object-contain;
+}
+
+.linia-app {
+  @apply flex items-center gap-3 w-full my-5 text-xs text-gray-300 before:content-[''] before:flex-1 before:h-px before:bg-[#E3BF3B]/40 after:content-[''] after:flex-1 after:h-px after:bg-[#E3BF3B]/40;
 }

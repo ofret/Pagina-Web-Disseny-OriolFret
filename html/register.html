@@ -28,33 +28,50 @@
 
     <section class="contenidor-dreta">
       <form action="#" method="POST">
+
+        <label for="usuari">Nom d'usuari</label>
+        <input type="text" id="usuari" name="usuari" autocomplete="username" required>
+
         <label for="email">E-mail</label>
         <input type="email" id="email" name="email" autocomplete="email" required>
 
         <label for="contrasenya">Contrasenya</label>
-        <input type="password" id="contrasenya" name="psw" autocomplete="new-password" 
-          minlength="8" maxlength="16" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).+"
+        <input type="password" id="contrasenya" name="psw" autocomplete="new-password" minlength="8" maxlength="16"
+          pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).+"
           title="Ha de ser entre 8 i 16 caràcters, una majúscula, una minúscula i un número"
           aria-describedby="ajuda-contrasenya" required>
-        <small id="ajuda-contrasenya" class="text-ajuda">Ha de ser entre 8 i 16 caràcters</small>
-        <small id="ajuda-contrasenya" class="text-ajuda">Una majúscula, una minúscula i un número</small>
+        <small id="ajuda-contrasenya" class="text-ajuda">8 - 16 caràcters, una majúscula, una minúscula i un
+          número</small>
 
         <label for="c-contrasenya">Confirmar Contrasenya</label>
-        <input type="password" id="c-contrasenya" name="c-psw" autocomplete="new-password" required>
+        <input type="password" id="c-contrasenya" name="c-psw" autocomplete="new-password"
+          aria-describedby="ajuda-contrasenya" required>
 
         <button type="submit" id="boto-reg" class="btn-iniciar">Registra't</button>
 
         <nav class="links" aria-label="Navegació del formulari">
-          <a href="/html/login.html">Inicia sessió</a>
-          <a href="/index.html">Tornar a l'inici</a>
+          <a href="login.html">Inicia sessió</a>
+          <a href="">Has oblidat la contrasenya?</a>
+          <a href="../index.html">Tornar a l'inici</a>
         </nav>
 
-        <img class="logo-dr" src="../img/logo.webp" alt="Logo secundari">
       </form>
+
+      <span class="linia-app">O CREA UN COMPTE AMB</span>
+
+      <section>
+        <ul class="register-app">
+          <li><a href=""><img src="../img/Login-apps/logo-google.webp" alt="Crear compte amb Google"></a></li>
+          <li><a href=""><img src="../img/Login-apps/logo-apple.webp" alt="Crear compte amb Apple"></a></li>
+          <li><a href=""><img src="../img/Login-apps/logo-twitter.webp" alt="Crear compte amb X (twitter)"></a></li>
+          <li><a href=""><img src="../img/Login-apps/logo-discord.webp" alt="Crear compte amb Discord"></a></li>
+        </ul>
+      </section>
+
     </section>
   </main>
 
-  <script src="/javaScript/comprovarReg.js"></script>
+  <script src="../javaScript/comprovarReg.js"></script>
 
 </body>
 
